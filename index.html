@@ -1,64 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harajuku · Floor Intelligence — demo</title>
-<style>
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(Inter-400.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(Inter-500.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(Inter-600.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(Inter-700.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(JetBrainsMono-400.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(JetBrainsMono-500.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(Inter-300.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --lime:#d3f34c; --amber:#e8b95a; --text:#eef1e9; --mut:#a3ab9c; --mut2:#79816f;
@@ -326,17 +269,18 @@ svg.spk{display:block;margin-top:10px}
 <div id="gbadge">PUBLIC DEMO — SYNTHETIC SCENES · ILLUSTRATIVE METRICS</div>
 <svg id="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.93  0 0 0 0 0.85  0 0 0 0.075 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 
+<script src="img-dining.js"></script><script src="img-pos.js"></script><script src="img-pastry.js"></script><script src="img-rear.js"></script><script src="img-entrance.js"></script>
 <script>
 /* ================= demo data ================= */
 const CAMS=[
- {id:'ch3',nm:'CAM 03',sub:'DINING FLOOR',img:'demo-dining.jpg',ts:'23:02:56',people:9,spark:[4,5,4,6,7,6,7,8,8,9,8,9],zone:'ZONE A · SEATING',
+ {id:'ch3',nm:'CAM 03',sub:'DINING FLOOR',img:window.DEMO_DINING,ts:'23:02:56',people:9,spark:[4,5,4,6,7,6,7,8,8,9,8,9],zone:'ZONE A · SEATING',
   poly:[[470,430],[700,405],[830,480],[780,600],[520,590]],zl:[472,402]},
- {id:'ch1',nm:'CAM 01',sub:'POS · COUNTER',img:'demo-pos.jpg',ts:'23:02:47',people:4,spark:[2,2,3,3,4,3,4,4,5,4,4,4],zone:'ZONE P · COUNTER',
+ {id:'ch1',nm:'CAM 01',sub:'POS · COUNTER',img:window.DEMO_POS,ts:'23:02:47',people:4,spark:[2,2,3,3,4,3,4,4,5,4,4,4],zone:'ZONE P · COUNTER',
   poly:[[880,180],[1240,120],[1300,560],[920,620]],zl:[884,160]},
- {id:'ch2',nm:'CAM 02',sub:'PASTRY DISPLAY',img:'demo-pastry.jpg',ts:'23:02:53',people:2,spark:[1,2,2,1,2,2,3,2,2,2,2,2],zone:'ZONE B · DISPLAY',
+ {id:'ch2',nm:'CAM 02',sub:'PASTRY DISPLAY',img:window.DEMO_PASTRY,ts:'23:02:53',people:2,spark:[1,2,2,1,2,2,3,2,2,2,2,2],zone:'ZONE B · DISPLAY',
   poly:[[420,120],[900,90],[960,520],[460,560]],zl:[424,100]},
- {id:'ch5',nm:'CAM 05',sub:'REAR EXTERIOR',img:'demo-rear.jpg',ts:'23:03:02',people:0,spark:[0,0,1,0,0,0,1,0,0,0,0,0],zone:null,poly:null,zl:null},
- {id:'ch6',nm:'CAM 06',sub:'ENTRANCE',img:'demo-entrance.jpg',ts:'23:03:08',people:0,spark:[0,1,0,1,2,1,1,0,1,0,0,0],zone:'ZONE E · ENTRY',
+ {id:'ch5',nm:'CAM 05',sub:'REAR EXTERIOR',img:window.DEMO_REAR,ts:'23:03:02',people:0,spark:[0,0,1,0,0,0,1,0,0,0,0,0],zone:null,poly:null,zl:null},
+ {id:'ch6',nm:'CAM 06',sub:'ENTRANCE',img:window.DEMO_ENTRANCE,ts:'23:03:08',people:0,spark:[0,1,0,1,2,1,1,0,1,0,0,0],zone:'ZONE E · ENTRY',
   poly:[[640,220],[1080,300],[1160,760],[700,700]],zl:[644,200]},
  {id:'ch7',nm:'CAM 07',sub:'UNNAMED',img:null,ts:null,people:null,spark:null,zone:null,poly:null,zl:null}
 ];
